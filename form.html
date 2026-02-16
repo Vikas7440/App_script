@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        background-color: #fff;
+        padding: 30px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        width: 400px;
+      }
+
+      h2 {
+        text-align: center;
+        color: #333;
+      }
+
+      input, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 14px;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      button {
+        width: 100%;
+        background-color: #4CAF50;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background-color: #45a049;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Leave Request Form</h2>
+
+      <form id="leaveForm">
+        <label>Name</label>
+        <input type="text" id="name" required>
+
+        <label>email</label>
+        <input type="email" id="email" required>
+
+        <label>From</label>
+        <input type="date" id="from" required>
+
+        <label>To</label>
+        <input type="date" id="to" required>
+
+        <label>Reason</label>
+        <textarea id="reason" required></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+    <script>
+      document.getElementById("leaveForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const data = {
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          from: document.getElementById("from").value,
+          to: document.getElementById("to").value,
+          reason: document.getElementById("reason").value
+        };
+
+        // Call Apps Script server function
+        google.script.run
+            .withSuccessHandler(() => alert("Leave Request Submitted!"))
+            .withFailureHandler((err) => alert("Error: " + err.message))
+            .submitLeave(data);      
+
+        // Reset form after submission
+        document.getElementById("leaveForm").reset();
+      });
+    </script>
+  </body>
+</html>
